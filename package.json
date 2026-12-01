@@ -1,0 +1,15 @@
+{
+  "name": "fuli-yingmeng-wip",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Fruit-fly connectome (MaleCNS-600b) plays Touhou danmaku — headless ECL VM, causal ablation & readout policy",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_integration.js && node test_red_netherworld.js && node --test tests/test_server_security.js",
+    "bench": "node scripts/bench_sim.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
