@@ -135,17 +135,17 @@ Notes:
 
 1. **No-hit rate.** It is about 16% at tier 2, 30 s. The target is ≥30% before moving to 60 s episodes. HR2's fixed schedule advanced to 60 s and tier 3 too early.
 2. **Edge time.** It is 16–22%; the target is ≤15%. Ideas: a wall term inside the reflex itself, a stronger centripetal parameter, or an edge-aware TTC channel.
-3. **Stage gating.** `run_cma.py` advances stages by generation count. Add performance-gated stages, for example no-hit ≥30% on the test seeds.
+3. **Stage gating (implemented in `tools_local/cma/run_cma.py` + `stage_gate.py`).** Set `GATE_NOHIT=0.30` / `GATE_EDGE=0.15` / `MAX_STAGE_RETRIES=2` to enable performance-gated curriculum advancement instead of advancing strictly by generation count.
 4. **Reflex v2.** Ideas:
    - Directional looming per move direction, predicting the fly's own motion rather than assuming it is stationary.
    - A graded veto.
    - Learning which LPLC2 cells feed which direction, instead of fixed geometry.
 5. **Plasticity on top of HR3.** Mushroom-body DAN reward with −hit only.
 6. **Episode ramp.** 60 s → 90 s → 180 s, then tier 3 at density 1.8 and denser.
-7. **Repo hygiene.**
-   - The POV renderer (`/workspace/pov/render_*.py`) is not in this repo yet.
-   - `tools_local/expert/check.mjs` only applies `REFLEX`; it ignores `FOCUS`.
-   - The `out/*.json` CMA states are resumable only with matching `NGAINS`.
+7. **Repo hygiene (resolved).**
+   - Self-contained Pillow POV + connectome telemetry renderer is now included at `tools/render_pov.py` (`python3 tools/render_pov.py rollout.json -o pov.gif`).
+   - `tools_local/expert/check.mjs` and `tools_local/v3/pov_log.mjs` now both honor `REFLEX=1` and `FOCUS=1` / `FOCUS_T`, reporting `focusFrac` / per-frame `focus`.
+   - `tools_local/cma/run_cma.py` uses portable repo-root resolution and validates `NGAINS` vector dimensionality on state resume via `stage_gate.validate_resume_state()`.
 
 ## 7. 内容说明 / What's included
 
